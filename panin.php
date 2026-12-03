@@ -1,5 +1,12 @@
 <?php
 header('Content-Type: text/html; charset=utf-8');
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
 mb_internal_encoding('UTF-8');
 mb_http_output('UTF-8');
 include "./send.php";
